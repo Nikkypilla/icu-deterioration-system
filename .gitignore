@@ -1,0 +1,18 @@
+# Dependencies
+venv/
+**/node_modules/
+
+# SQLite database files
+icu_telemetry.db
+icu_telemetry.db-wal
+icu_telemetry.db-shm
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

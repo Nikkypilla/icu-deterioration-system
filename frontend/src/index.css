@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body {
+    @apply bg-clinicalBg text-clinicalText font-sans overflow-x-hidden antialiased;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(19, 28, 46, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+  }
+
+  /* Custom clinical style scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-clinicalBg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-clinicalBorder rounded-full hover:bg-clinicalMuted transition-colors duration-200;
+  }
+}
+
+/* Custom styles for clinical telemetry */
+.vital-card-green {
+  @apply border border-clinicalBorder bg-clinicalPanel transition-all duration-300 hover:border-clinicalGreen hover:shadow-[0_0_10px_rgba(16,185,129,0.15)];
+}
+
+.vital-card-yellow {
+  @apply border border-clinicalYellow/40 bg-clinicalPanel animate-alarm-yellow-pulse transition-all duration-300;
+}
+
+.vital-card-red {
+  @apply border border-clinicalRed bg-clinicalPanel animate-alarm-red-pulse transition-all duration-300;
+}
+
+/* Clinical scan lines/grid background */
+.grid-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(34, 47, 71, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 47, 71, 0.15) 1px, transparent 1px);
+}
+
+/* ECG Heartbeat line simulation */
+@keyframes ecg-heartbeat {
+  0% { transform: scale(1); opacity: 0.3; }
+  10% { transform: scale(1.1); opacity: 1; }
+  20% { transform: scale(0.9); opacity: 0.8; }
+  30% { transform: scale(1.2) translateY(-2px); opacity: 1; }
+  40% { transform: scale(0.85) translateY(2px); opacity: 0.6; }
+  50% { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 0.3; }
+}
+
+.heart-beat-icon {
+  animation: ecg-heartbeat 1.5s infinite ease-in-out;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(19, 28, 46, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
